@@ -1,23 +1,27 @@
-# TiViT: Time Series Representations for Classification Lie Hidden in Pretrained Vision Transformers
+# [GCPR 2026 Oral] Unlocking Pretrained Vision Transformers for Time Series Classification
 
-Authors: 
 [Simon Roschmann](https://www.eml-munich.de/people/simon-roschmann), 
 [Quentin Bouniot](https://qbouniot.github.io/), 
 [Vasilii Feofanov](https://vfeofanov.github.io/), 
 [Ievgen Redko](https://ievred.github.io/),
 [Zeynep Akata](https://www.eml-munich.de/people/zeynep-akata)
 
-[![preprint](https://img.shields.io/static/v1?label=arXiv&message=2506.08641&color=B31B1B&logo=arXiv)](https://arxiv.org/abs/2506.08641)
+[![arXiv](https://img.shields.io/badge/arXiv-2506.08641-B31B1B?logo=arxiv)](https://arxiv.org/abs/2506.08641)
+[![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.7.1-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 ## Abstract
 
-Time series classification is a fundamental task in healthcare and industry, yet the development of time series foundation models (TSFMs) remains limited by the scarcity of publicly available time series datasets. In this work, we propose **Ti**me **Vi**sion **T**ransformer (**TiViT**), a framework that converts time series into images to leverage the representational power of frozen Vision Transformers (ViTs) pretrained on large-scale image datasets. First, we theoretically motivate our approach by analyzing the 2D patching of ViTs for time series, showing that it can increase the number of label-relevant tokens and reduce the sample complexity. Second, we empirically demonstrate that TiViT achieves state-of-the-art performance on standard time series classification benchmarks by utilizing the hidden representations of large OpenCLIP models. We explore the structure of TiViT representations and find that intermediate layers with high intrinsic dimension are the most effective for time series classification. Finally, we assess the alignment between TiViT and TSFM representation spaces and identify a strong complementarity, with further performance gains achieved by combining their features. Our findings reveal a new direction for reusing vision representations in a non-visual domain.
+Adapting vision models for time series analysis is compelling, yet all existing approaches are falling short of dedicated time series foundation models (TSFMs) in classification. In this work, we propose Time Vision Transformer (TiViT), the first framework that successfully unlocks the representational power of frozen Vision Transformers (ViTs) pretrained on large-scale image datasets for time series classification. TiViT achieves state-of-the-art performance without any finetuning by utilizing the hidden representations of OpenCLIP models.
+We explore the structure of TiViT representations and find that intermediate ViT layers with high intrinsic dimension are the most effective for time series classification. Furthermore, we assess the alignment between TiViT and TSFM representation spaces and identify a strong complementarity, with additional performance gains achieved through feature concatenation.
+Finally, we unfreeze the ViT backbone of TiViT for continual pretraining and contrastive alignment with TSFMs on time series, enhancing the performance of lightweight TiViT variants. Our findings reveal a new direction for the domain and task adaptation of vision foundation models.
 
 ## Methodology
 
 ![TiViT architecture](assets/methodology.svg)
 
-Illustration of TiViT on a time series sample from [ECG200](https://www.timeseriesclassification.com/description.php?Dataset=ECG200). We split the time series into segments and stack them to form a grayscale image. Then, we patch the image in 2D and feed it into a frozen ViT pretrained on large-scale image datasets. We average the hidden representations from a specific layer and pass them to a learnable classification head. Combining the representations of TiViT and TSFMs such as Mantis further improves classification accuracy.
+Illustration of TiViT on a time series sample from [ECG200](https://www.timeseriesclassification.com/description.php?Dataset=ECG200). We split the time series into segments and stack them to form a grayscale image. Then, we patch the image in 2D and feed it into a frozen ViT pretrained on large-scale image datasets. We average the representations from a specific hidden layer and pass them to a learnable classification head. Concatenating the representations of TiViT and TSFMs prior to classification further improves accuracy.
 
 ## Dependencies
 This repository works with Python 3.11 and PyTorch 2.7. Please create a conda environment and install the dependencies specified in [`requirements.txt`](requirements.txt).
@@ -107,11 +111,11 @@ We appreciate the following repositories for their valuable code:
 If you find TiViT useful, please star this repository and cite our work:
 
 ```bibtex
-@article{roschmann2025tivit,
-  title={Time Series Representations for Classification Lie Hidden in Pretrained Vision Transformers},
+@article{roschmann2026tivit,
+  title={Unlocking Pretrained Vision Transformers for Time Series Classification},
   author={Simon Roschmann and Quentin Bouniot and Vasilii Feofanov and Ievgen Redko and Zeynep Akata},
   journal={arXiv preprint arXiv:2506.08641},
-  year={2025}
+  year={2026}
 }
 ```
 
